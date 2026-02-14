@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story ❤️</title>
+
+<style>
+body{
+margin:0;
+background:#2b0a0a;
+font-family:Segoe UI;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+/* book page */
+.book{
+background:#fff8e7;
+width:360px;
+max-width:90%;
+height:480px;
+padding:25px;
+box-shadow:0 15px 50px rgba(0,0,0,.6);
+border-radius:8px;
+position:relative;
+animation:fade .8s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateX(80px)}
+to{opacity:1;transform:translateX(0)}
+}
+
+h2{
+text-align:center;
+color:#b33;
+margin-bottom:20px;
+}
+
+#text{
+font-size:18px;
+line-height:1.7;
+min-height:260px;
+color:#5a2d2d;
+white-space:pre-line;
+}
+
+button{
+position:absolute;
+bottom:20px;
+right:20px;
+padding:10px 22px;
+border:none;
+background:#b33;
+color:white;
+border-radius:25px;
+cursor:pointer;
+}
+
+/* floating hearts */
+.heart{
+position:fixed;
+top:-10px;
+color:#ff4d6d;
+animation:fall linear infinite;
+opacity:.7;
+}
+@keyframes fall{
+to{transform:translateY(110vh)}
+}
+
+/* final */
+.final{
+text-align:center;
+color:white;
+}
+
+.bigheart{
+font-size:80px;
+animation:beat 1s infinite alternate;
+color:#ff4d6d;
+}
+@keyframes beat{
+from{transform:scale(1)}
+to{transform:scale(1.3)}
+}
+
+.signature{
+margin-top:15px;
+font-size:22px;
+color:pink;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="book" id="book">
+<h2>Our Story 📖</h2>
+<div id="text">Start karne ke liye Next dabao...</div>
+<button onclick="nextPage()">Next</button>
+</div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8a2b7b6fd.mp3?filename=romantic-background-112191.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* floating hearts */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(Math.random()*4+3)+"s";
+h.style.fontSize=(Math.random()*20+18)+"px";
+document.body.appendChild(h);
+setTimeout(()=>{h.remove()},7000);
+},500);
+
+let pages=[
+"Pehli baar jab tumse baat hui,\nmujhe bilkul andaza nahi tha\nke tum meri zindagi ban jaogi.",
+
+"Phir dheere dheere tum meri aadat ban gayi...\nRoz baat na ho to din adhoora lagta tha.",
+
+"Phir samajh aaya,\nyeh sirf aadat nahi thi.",
+
+"Yeh zaroorat ban chuki thi ❤️",
+
+"Adeela...\nMeri Nanhi jaan...\nTum meri sukoon ho.",
+
+"Main perfect nahi hoon,\nKabhi gussa bhi karta hoon,\nKabhi late reply bhi karta hoon...",
+
+"Lekin ek cheez kabhi jhooti nahi thi —\nMera tumse pyar ❤️",
+
+"Har dua mein sirf tum aati ho.",
+
+"Aur aaj bas ek baat kehni hai..."
+];
+
+let i=0;
+
+function typeWriter(text,j=0){
+if(j<text.length){
+document.getElementById("text").innerHTML+=text.charAt(j);
+setTimeout(()=>typeWriter(text,j+1),30);
+}
+}
+
+function nextPage(){
+document.getElementById("music").play();
+
+if(i<pages.length){
+document.getElementById("text").innerHTML="";
+typeWriter(pages[i]);
+i++;
+}else{
+finalPage();
+}
+}
+
+function finalPage(){
+document.getElementById("book").innerHTML=
+"<div class='final'>\
+<div class='bigheart'>❤️</div>\
+<h2>I LOVE YOU ADEELA 💍</h2>\
+<div class='signature'>Your love Usama</div>\
+</div>";
+}
+
+</script>
+
+</body>
+</html>
